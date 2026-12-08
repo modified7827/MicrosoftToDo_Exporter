@@ -1,0 +1,46 @@
+{
+  "name": "todo-export",
+  "version": "1.0.0",
+  "description": "Microsoft To Do export tool",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/run.mjs",
+    "start": "node scripts/run.mjs",
+    "export:cli": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "pack": "node scripts/build.mjs && electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@azure/msal-node": "^7.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "build": {
+    "appId": "com.todoexport.app",
+    "productName": "todo-export",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "todo-export.exe"
+    },
+    "asar": true
+  }
+}

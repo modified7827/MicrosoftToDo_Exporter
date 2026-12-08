@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+dist/
+out/
+release/
+
+# 机密配置：真 client ID 只存在于本地与打包产物，不进仓库
+src/secrets.ts
+.env
+.env.local
+
+# 登录 token 缓存：泄漏等于身份泄漏，绝不提交
+.msal-cache.json
+
+# 导出产物：含私人任务数据，绝不提交
+todo-export.json
+todo-cron-jobs.json
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+*.log
+docs/
+# 本地设计/调研文档：不公开发布
+docs/
