@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>To Do 导出工具</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 data-i18n="appTitle">To Do 导出工具</h1>
+    <a id="repo-link" class="repo-link" href="#" title="GitHub Repository">
+      <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+      <span>GitHub</span>
+    </a>
+    <div class="actions">
+      <button id="btn-lang" class="lang-toggle">EN</button>
+      <button id="btn-fetch" data-i18n="fetch">登录并拉取任务</button>
+      <button id="btn-export" data-i18n="export" disabled>导出选中项</button>
+    </div>
+  </header>
+
+  <!-- 设备码登录弹窗：确认后自动复制验证码并打开浏览器 -->
+  <div id="login-modal" class="modal-mask hidden">
+    <div class="modal">
+      <h2 data-i18n="modalTitle">微软账号登录</h2>
+      <ol class="login-steps">
+        <li data-i18n="step1"></li>
+        <li data-i18n="step2"></li>
+        <li data-i18n="step3"></li>
+      </ol>
+      <div class="code-display">
+        <span class="code-label" data-i18n="codeLabel">你的验证码</span>
+        <span id="modal-code" class="code-value"></span>
+      </div>
+      <button id="btn-open-login" class="primary-action" data-i18n="openLogin">复制验证码并打开浏览器</button>
+      <p class="modal-hint"><span data-i18n="modalHint"></span> <span id="modal-uri"></span></p>
+    </div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <div id="toolbar" class="toolbar hidden">
+    <label><input type="checkbox" id="chk-hide-completed" checked /> <span data-i18n="hideCompleted">隐藏已完成</span></label>
+    <label><input type="checkbox" id="chk-only-remindable" /> <span data-i18n="onlyRemindable">只看待提醒/重复任务</span></label>
+    <span id="summary"></span>
+  </div>
+
+  <main id="list-container"></main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
